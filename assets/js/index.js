@@ -4,6 +4,8 @@ const hoursElement = document.getElementById("hours");
 const minutesElement = document.getElementById("minutes");
 const secondsElement = document.getElementById("seconds");
 
+const pad = (num) => String(num).padStart(2, "0");
+
 document.addEventListener("DOMContentLoaded", () => {
   const days = daysElement.querySelector(".value");
   const hours = hoursElement.querySelector(".value");
@@ -45,9 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
       s--;
     }
 
-    days.textContent = d;
-    hours.textContent = h;
-    minutes.textContent = m;
-    seconds.textContent = s;
+    days.textContent = pad(d);
+    hours.textContent = pad(h);
+    minutes.textContent = pad(m);
+    seconds.textContent = pad(s);
   }, 0.0000000000000000000000000000001);
 });
