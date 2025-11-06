@@ -16,6 +16,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  outline: none;
 }
 
 @font-face {
@@ -171,6 +172,33 @@ footer {
 
 .social-icons {
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 2em;
   margin-top: 2em;
+}
+
+.social-icons .icon {
+  color: var(--color-grayish-blue);
+  transition: color 0.25s ease;
+}
+
+.social-icons a:hover .icon,
+.social-icons a:focus-visible .icon {
+  color: var(--color-soft-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none;
+    transition: none;
+  }
+
+  html, body {
+    scroll-behavior: auto;
+  }
+
+  .social-icons .icon {
+    transform: none;
+  }
 }
